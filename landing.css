@@ -41,7 +41,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Suisseintl",Ari
 .tl-top{position:absolute;left:var(--pad);right:var(--pad);top:0;height:calc(70 * var(--u))}
 .tl-wordmark{position:absolute;left:0;top:calc(27.2 * var(--u));font-size:calc(26 * var(--u));line-height:calc(32 * var(--u));word-spacing:.0633em;white-space:nowrap;color:var(--ink)}
 .tl-eiodon{position:absolute;right:calc(15 * var(--u));top:calc(37.8 * var(--u));font-size:calc(11 * var(--u));line-height:1;letter-spacing:.2673em;margin-right:-.2673em;white-space:nowrap;color:var(--grey)}
-.tl-hero__body{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(42.7 * var(--u))}
+.tl-hero__body{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(58 * var(--u))}
 .tl-hero__h{font-size:calc(39 * var(--u));line-height:calc(42 * var(--u))}
 .tl-hero__sub{margin-top:calc(15.9 * var(--u));font-size:calc(17 * var(--u));line-height:calc(23 * var(--u));color:var(--grey)}
 .tl-hero .tl-cta{margin-top:calc(45.2 * var(--u))}
@@ -58,33 +58,36 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Suisseintl",Ari
 .tl-ask__a{font-size:calc(37 * var(--u));line-height:calc(41 * var(--u))}
 .tl-ask__b{margin:calc(286.6 * var(--u)) 0 0 calc(112 * var(--u));font-size:calc(22 * var(--u));line-height:calc(28 * var(--u));color:var(--clay)}
 
-/* 4 · the scroll sequence. Default: the six views stack in reading order. */
+/* 4 · technology */
+.tl-tech{padding:calc(30 * var(--u)) var(--pad) calc(236 * var(--u))}
+.tl-tech__a{font-size:calc(19 * var(--u));line-height:calc(26 * var(--u));color:var(--grey)}
+.tl-tech__b{margin-top:calc(66 * var(--u));font-size:calc(34 * var(--u));line-height:calc(39 * var(--u))}
+
+/* 5 · a different way to interact */
+.tl-diff{padding:calc(20 * var(--u)) var(--pad) calc(130 * var(--u))}
+.tl-diff__a{font-size:calc(16 * var(--u));line-height:calc(22 * var(--u));color:var(--grey)}
+.tl-diff__b{margin-top:calc(60.6 * var(--u));font-size:calc(24 * var(--u));line-height:calc(30 * var(--u))}
+.tl-diff__c{margin-top:calc(46 * var(--u));font-size:calc(24 * var(--u));line-height:calc(30 * var(--u))}
+
+/* 6 · the fading sequence. Default: the three views stack in reading order. */
 .tl-seq{position:relative;--gv:var(--u)}
 .tl-view{padding:calc(120 * var(--u)) var(--pad)}
-.tl-v1__a{font-size:calc(16 * var(--u));line-height:calc(22 * var(--u));color:var(--grey)}
-.tl-v1__b{margin-top:calc(60.6 * var(--gv));font-size:calc(26 * var(--u));line-height:calc(32 * var(--u))}
-.tl-v2__a{margin-left:calc(24 * var(--u));font-size:calc(31 * var(--u));line-height:calc(36 * var(--u))}
-.tl-v3__a{font-size:calc(27 * var(--u));line-height:calc(33 * var(--u))}
-.tl-v3__b{margin:calc(99 * var(--gv)) 0 0 calc(58 * var(--u));font-size:calc(21 * var(--u));line-height:calc(27 * var(--u));color:var(--grey)}
-.tl-v4__a{font-size:calc(21 * var(--u));line-height:calc(29 * var(--u))}
-.tl-v4__b{margin:calc(82.2 * var(--gv)) 0 0 calc(44 * var(--u));font-size:calc(19 * var(--u));line-height:calc(26 * var(--u));color:var(--grey)}
-.tl-v5__a{font-size:calc(22 * var(--u));line-height:calc(29 * var(--u))}
-.tl-v5__b{margin:calc(88.5 * var(--gv)) 0 0 calc(28 * var(--u));font-size:calc(19 * var(--u));line-height:calc(26 * var(--u));color:var(--clay)}
-.tl-v6__a{font-size:calc(22 * var(--u));line-height:calc(29 * var(--u))}
-.tl-v6__b{margin-top:calc(69.4 * var(--gv));font-size:calc(18 * var(--u));line-height:calc(25 * var(--u));color:var(--grey)}
-.tl-v6__c{margin-top:calc(77.6 * var(--gv));font-size:calc(25 * var(--u));line-height:calc(31 * var(--u))}
-.tl-v6__link{margin-top:calc(114.5 * var(--gv));font-size:calc(16 * var(--s));line-height:calc(20 * var(--s))}
-.tl-v6__fine{margin-top:calc(23.2 * var(--gv));line-height:calc(19 * var(--s))}
-/* Pinned: one sticky field, six views laid over each other. landing.js switches this on and ties
-   each view's opacity to the scroll position. One step of the sequence is 50svh of scrolling. */
-.tl-seq.is-pinned{--gv:var(--vhu);height:450vh;height:450svh}
+.tl-v1__a{margin-left:calc(24 * var(--u));font-size:calc(31 * var(--u));line-height:calc(36 * var(--u))}
+.tl-v2__a{font-size:calc(27 * var(--u));line-height:calc(33 * var(--u))}
+.tl-v2__b{margin:calc(99 * var(--gv)) 0 0 calc(58 * var(--u));font-size:calc(21 * var(--u));line-height:calc(27 * var(--u));color:var(--grey)}
+.tl-v3__a{font-size:calc(19 * var(--u));line-height:calc(26 * var(--u));color:var(--grey)}
+.tl-v3__b{margin-top:calc(58 * var(--gv));font-size:calc(26 * var(--u));line-height:calc(32 * var(--u))}
+.tl-v3__c{margin:calc(96 * var(--gv)) 0 0 calc(58 * var(--u));font-size:calc(21 * var(--u));line-height:calc(27 * var(--u));color:var(--clay)}
+/* Pinned: one sticky field, three views laid over each other. landing.js switches this on and ties
+   each view to the scroll position. The height is 100svh + 3.3 steps of 72svh (STEP in landing.js). */
+.tl-seq.is-pinned{--gv:var(--vhu);height:338vh;height:338svh}
 .tl-seq.is-pinned .tl-seq__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tl-seq.is-pinned .tl-view{position:absolute;inset:0;padding:0;will-change:opacity}
 .tl-seq.is-pinned .tl-view__in{position:absolute;left:var(--pad);right:var(--pad);top:var(--c);transform:translateY(-50%)}
 .tl-seq.is-pinned [data-in]{opacity:0}
-.tl-view--1{--c:44.9%}.tl-view--2{--c:46.6%}.tl-view--3{--c:48.6%}.tl-view--4{--c:47.7%}.tl-view--5{--c:47.1%}.tl-view--6{--c:51%}
+.tl-view--1{--c:46.6%}.tl-view--2{--c:48.6%}.tl-view--3{--c:47.6%}
 
-/* 5 · nine intentions */
+/* 7 · nine intentions */
 .tl-nine{padding:calc(64.9 * var(--u)) var(--pad) calc(56 * var(--u))}
 .tl-nine__h{font-size:calc(30 * var(--u));line-height:calc(36 * var(--u))}
 .tl-ints{list-style:none;margin-top:calc(39.1 * var(--u));border-bottom:1px solid var(--rule)}
@@ -110,24 +113,25 @@ html:not(.tl-js) .tl-int__in{visibility:visible}
 html:not(.tl-js) .tl-int__in p{opacity:1}
 html:not(.tl-js) .tl-int__i{display:none}
 
-/* 6 · designed to let you leave */
+/* 8 · designed to let you leave */
 .tl-leave{padding:calc(134 * var(--u)) var(--pad) calc(243 * var(--u))}
 .tl-leave__h{font-size:calc(36 * var(--u));line-height:calc(38 * var(--u))}
 .tl-leave__text{margin-top:calc(170 * var(--u))}
 .tl-leave__p{font-size:calc(17 * var(--u));line-height:calc(23 * var(--u));color:var(--grey)}
 .tl-leave__pause{margin:calc(130 * var(--u)) 0 0 calc(211 * var(--u));font-size:calc(16 * var(--u));line-height:calc(22 * var(--u));color:var(--clay)}
 
-/* 7 · the ring: the turn site's own ring, still, at full luminance. One tap enters the web orientation. */
-.tl-ringsec{position:relative;height:calc(844 * var(--u))}
+/* 9 · the ring: a full screen of its own, no copy. The turn site's own ring, still, at full luminance. */
+.tl-ringsec{position:relative;height:100vh;height:100svh;min-height:calc(420 * var(--u))}
 .tl-ring{position:absolute;left:50%;top:45.26%;width:var(--ring);height:var(--ring);margin:calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2);display:block;border-radius:50%}
 .tl-ring img{display:block;width:100%;height:100%;transition:opacity .2s}
 .tl-ring:active img{opacity:.8}
 
-/* 8 · enter t u r n */
+/* 10 · enter t u r n */
 .tl-enter{padding:calc(231.9 * var(--u)) var(--pad) calc(133 * var(--u));text-align:center}
 .tl-enter__h{font-size:calc(33 * var(--u));line-height:calc(40 * var(--u))}
 .tl-enter__sub{margin-top:calc(46.1 * var(--u));font-size:calc(18 * var(--u));line-height:calc(26 * var(--u));color:var(--clay)}
-.tl-enter__cta{margin-top:calc(105.1 * var(--u))}
+.tl-enter__turns{margin-top:calc(70 * var(--u));font-size:calc(17 * var(--u));line-height:calc(23 * var(--u))}
+.tl-enter__cta{margin-top:calc(62 * var(--u))}
 .tl-enter__fine{margin-top:calc(16.3 * var(--u))}
 .tl-enter__link{margin-top:calc(107.7 * var(--u));font-size:calc(15 * var(--s));line-height:calc(18 * var(--s))}
 
@@ -136,17 +140,17 @@ html:not(.tl-js) .tl-int__i{display:none}
 /* ───────── tablet and desktop ───────── */
 /* ---- Motion (after Jay's reference): lines fade in once with an 8px rise as they enter the screen ---- */
 @keyframes tl-in{from{opacity:0;transform:translate3d(0,8px,0)}}
-.tl-top > *,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:tl-in 1.05s cubic-bezier(.22,.8,.3,1) both}
-.tl-top > *{animation-delay:.1s}
-.tl-hero__h{animation-delay:.3s}
-.tl-hero__sub{animation-delay:.45s}
-.tl-hero .tl-cta{animation-delay:.6s}
-.tl-hero__fine{animation-delay:.7s}
+.tl-top > *,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:tl-in 1.5s cubic-bezier(.22,.8,.3,1) both}
+.tl-top > *{animation-delay:.15s}
+.tl-hero__h{animation-delay:.45s}
+.tl-hero__sub{animation-delay:.75s}
+.tl-hero .tl-cta{animation-delay:1s}
+.tl-hero__fine{animation-delay:1.15s}
 .tl-ln{display:block}
 .tl-rv{opacity:0;transform:translate3d(0,8px,0)}
-.tl-rv.is-in{opacity:1;transform:none;transition:opacity 1.05s cubic-bezier(.22,.8,.3,1) var(--d,0s),transform 1.05s cubic-bezier(.22,.8,.3,1) var(--d,0s)}
+.tl-rv.is-in{opacity:1;transform:none;transition:opacity 1.5s cubic-bezier(.22,.8,.3,1) var(--d,0s),transform 1.5s cubic-bezier(.22,.8,.3,1) var(--d,0s)}
 .tl-rv--fade{transform:none}
-.tl-rv--fade.is-in{transition-duration:1.4s}
+.tl-rv--fade.is-in{transition-duration:1.9s}
 .tl-rv.is-set{transition:none}
 @media (prefers-reduced-motion:reduce){
   .tl-top > *,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:none}
@@ -168,6 +172,8 @@ html:not(.tl-js) .tl-int__i{display:none}
   .tl-ask{padding-top:calc(130 * var(--u));padding-bottom:calc(170 * var(--u))}
   .tl-ask__b{margin:calc(150 * var(--u)) 0 0 28vw}
 
+  .tl-tech{padding-top:calc(20 * var(--u));padding-bottom:calc(170 * var(--u))}
+  .tl-diff{padding-bottom:calc(110 * var(--u))}
   .tl-view{padding-top:calc(90 * var(--u));padding-bottom:calc(90 * var(--u))}
 
   .tl-nine{padding-top:calc(80 * var(--u));padding-bottom:calc(90 * var(--u))}
@@ -177,10 +183,11 @@ html:not(.tl-js) .tl-int__i{display:none}
   .tl-leave__text{margin-top:calc(120 * var(--u))}
   .tl-leave__pause{margin:calc(90 * var(--u)) 0 0 28vw}
 
-  .tl-ringsec{height:100vh;height:100svh;min-height:560px;max-height:1000px}
+  .tl-ringsec{min-height:560px}
   .tl-enter{padding-top:calc(150 * var(--u));padding-bottom:calc(120 * var(--u))}
   .tl-enter .tl-cta{align-items:center}
-  .tl-enter__cta{margin-top:calc(80 * var(--u))}
+  .tl-enter__turns{margin-top:calc(56 * var(--u))}
+  .tl-enter__cta{margin-top:calc(56 * var(--u))}
   .tl-enter__link{margin-top:calc(70 * var(--u))}
 }
 @media (min-width:992px){

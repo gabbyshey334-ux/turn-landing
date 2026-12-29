@@ -51,7 +51,7 @@
 
   /* ---------------------------------------------------------------------------------------------
      Motion. Modelled on Jay's reference (o-p-e-n.com/human-nature), inside his own build notes:
-     the six views keep their drawn positions and the type does not move.
+     the views keep their drawn positions and the type does not move.
      - Pinned field: each view arrives dim and its words light up one by one, in reading order, as
        the reader scrolls; it holds fully lit, then fades and the next view arrives. Everything is a
        function of the scroll position: stop and it holds, scroll back and it retraces. No timers.
@@ -69,18 +69,18 @@
   var num = function (el, name, d) { var v = el.getAttribute(name); return v === null ? d : parseFloat(v); };
   var slice = function (list) { return Array.prototype.slice.call(list); };
 
-  /* --- The scroll sequence: six views of one pinned field ------------------------------------- */
+  /* --- The fading sequence: three views of one pinned field ----------------------------------- */
   var seq = doc.querySelector('[data-seq]');
   var drawSeq = function () {}, drawHero = function () {}, drawLeave = function () {};
   if (seq && raf) {
     var pin = seq.querySelector('.tl-seq__pin');
-    var STEP = 0.55;      /* one step of the sequence = 55svh of scrolling */
-    var FADE_IN = 0.14;   /* a view arrives (dim) over this much of a step */
+    var STEP = 0.72;      /* one step of the sequence = 72svh of scrolling */
+    var FADE_IN = 0.16;   /* a view arrives (dim) over this much of a step */
     var FADE_OUT = 0.2;   /* and leaves over this much */
     var DIM = 0.5;        /* brightness of a word before it is read */
-    var WORD = 0.1;       /* one word takes this much of a step to light up */
-    var GAP = 0.034;      /* the next word starts this much later */
-    var READ = 0.36;      /* all words of a group are lit within this much of a step */
+    var WORD = 0.12;      /* one word takes this much of a step to light up */
+    var GAP = 0.045;      /* the next word starts this much later */
+    var READ = 0.42;      /* all words of a group are lit within this much of a step */
 
     /* Wrap each word of a group in a span so it can be lit on its own. A link counts as one word. */
     var splitWords = function (root, skip) {
@@ -208,8 +208,8 @@
          out as it leaves through the top. The way out is tied to the scroll position, so the line
          returns when the reader scrolls back. Photos and the ring only fade in. --------------------- */
   if ('IntersectionObserver' in window && raf && !still()) {
-    var LINES = '.tl-shaped__a,.tl-shaped__b,.tl-ask__a,.tl-ask__b,.tl-leave__h,.tl-leave__p,.tl-enter__sub';
-    var BLOCKS = '.tl-nine__h,.tl-int,.tl-leave__pause,.tl-enter__h,.tl-enter__cta,.tl-enter__fine,.tl-enter__link';
+    var LINES = '.tl-shaped__a,.tl-shaped__b,.tl-ask__a,.tl-ask__b,.tl-tech__b,.tl-leave__h,.tl-leave__p,.tl-enter__sub';
+    var BLOCKS = '.tl-tech__a,.tl-diff__a,.tl-diff__b,.tl-diff__c,.tl-nine__h,.tl-int,.tl-leave__pause,.tl-enter__h,.tl-enter__turns,.tl-enter__cta,.tl-enter__fine,.tl-enter__link';
     var FADES = '.tl-shaped .tl-photo,.tl-ring';
     var vh = function () { return window.innerHeight || doc.documentElement.clientHeight; };
     var edge = vh() * 0.93;
@@ -222,7 +222,7 @@
         (en.target.__rv || []).forEach(function (t) {
           t.classList.add('is-in');
           var d = parseFloat(t.style.getPropertyValue('--d')) || 0;
-          window.setTimeout(function () { settle(t); drawLeave(); }, 1150 + d * 1000);
+          window.setTimeout(function () { settle(t); drawLeave(); }, 1600 + d * 1000);
         });
       });
     }, { rootMargin: '0px 0px -7% 0px', threshold: 0 });
@@ -237,7 +237,7 @@
           line.appendChild(n);
         });
         targets.push(line);
-        targets.forEach(function (l, i) { l.style.setProperty('--d', (i * 0.12) + 's'); el.appendChild(l); });
+        targets.forEach(function (l, i) { l.style.setProperty('--d', (i * 0.18) + 's'); el.appendChild(l); });
       }
       if (kind !== 'fade') leaving = leaving.concat(targets);
       if (!below) { targets.forEach(function (t) { t.__set = true; }); return; }   /* already on screen: no fade-in */
@@ -247,12 +247,12 @@
     slice(doc.querySelectorAll(LINES)).forEach(function (el) { arm(el, 'lines'); });
     slice(doc.querySelectorAll(BLOCKS)).forEach(function (el) { arm(el, 'block'); });
     slice(doc.querySelectorAll(FADES)).forEach(function (el) { arm(el, 'fade'); });
-    /* The way out: a line is fully lit until its lower edge is 16% of the screen from the top, and gone at 3%. */
+    /* The way out: a line is fully lit until its lower edge is 22% of the screen from the top, and gone at 4%. */
     drawLeave = function () {
       var H = vh(), off = still();
       var next = leaving.map(function (t) {
         if (!t.__set) return -1;
-        return off ? 1 : round(ease((t.getBoundingClientRect().bottom - H * 0.03) / (H * 0.13)));
+        return off ? 1 : round(ease((t.getBoundingClientRect().bottom - H * 0.04) / (H * 0.18)));
       });
       leaving.forEach(function (t, i) {
         var o = next[i]; if (o < 0 || o === t.__o) return;
