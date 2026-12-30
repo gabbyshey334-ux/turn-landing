@@ -202,7 +202,7 @@
     drawHero = function () {
       var r = hero.getBoundingClientRect();
       var out = still() || r.height <= 0 ? 0 : lin(-r.top / r.height);
-      var c = round(1 - lin((out - 0.55) / 0.385));
+      var c = round(1 - lin((out - 0.5) / 0.28));   /* gone before its last line reaches the pinned link */
       var i = round(1 - 0.88 * lin((out - 0.45) / 0.55));
       if (c !== hc) { hc = c; heroCopy.forEach(function (el) { el.style.opacity = c === 1 ? '' : c; }); }
       if (i !== hi && heroImg) { hi = i; heroImg.style.opacity = i === 1 ? '' : i; }
@@ -259,18 +259,38 @@
     slice(doc.querySelectorAll(LINES)).forEach(function (el) { arm(el, 'lines'); });
     slice(doc.querySelectorAll(BLOCKS)).forEach(function (el) { arm(el, 'block'); });
     slice(doc.querySelectorAll(FADES)).forEach(function (el) { arm(el, 'fade'); });
-    /* The way out: a line is fully lit until its lower edge is 22% of the screen from the top, and gone at 4%. */
+    /* once the pinned field is released, its last view leaves through the top like any other line */
+    slice(doc.querySelectorAll('.tl-view__in')).forEach(function (el) { el.__set = true; leaving.push(el); });
+    /* The way out: a line is fully lit until its lower edge is 22% of the screen from the top, and gone at 4%.
+       A line that would pass under the link pinned in the corner is gone before it gets there. */
+    var link = doc.querySelector('.tl-toplink'), band = 0;
+    var measure = function () {
+      band = 0;
+      if (!link || !doc.createRange) return;
+      var pad = parseFloat(window.getComputedStyle(link).paddingLeft) || 0;
+      var left = link.getBoundingClientRect().left + pad - 8;   /* left edge of the link's text, with a little air */
+      var range = doc.createRange();
+      band = link.offsetTop + link.offsetHeight - pad;          /* lower edge of the link's text */
+      leaving.forEach(function (t) { range.selectNodeContents(t); t.__hit = range.getBoundingClientRect().right > left; t.__o = -2; });
+    };
     drawLeave = function () {
       var H = vh(), off = still();
       var next = leaving.map(function (t) {
         if (!t.__set) return -1;
-        return off ? 1 : round(ease((t.getBoundingClientRect().bottom - H * 0.04) / (H * 0.18)));
+        if (off) return 1;
+        var r = t.getBoundingClientRect();
+        var o = ease((r.bottom - H * 0.04) / (H * 0.18));
+        if (t.__hit) o = Math.min(o, ease((r.top - band) / (H * 0.09)));
+        return round(o);
       });
       leaving.forEach(function (t, i) {
         var o = next[i]; if (o < 0 || o === t.__o) return;
         t.__o = o; t.style.opacity = o === 1 ? '' : o;
       });
     };
+    measure();
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measure(); drawLeave(); });
+    window.addEventListener('resize', function () { measure(); drawLeave(); });
     drawLeave();
   }
 })();

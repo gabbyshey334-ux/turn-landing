@@ -41,7 +41,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Suisseintl",Ari
 .tl-top{position:absolute;left:var(--pad);right:var(--pad);top:0;height:calc(70 * var(--u))}
 .tl-wordmark{position:absolute;left:0;top:calc(27.2 * var(--u));font-size:calc(26 * var(--u));line-height:calc(32 * var(--u));word-spacing:.0633em;white-space:nowrap;color:var(--ink)}
 /* "enter" sits where EIODON was: small and quiet, and it opens the store. The padding is its tap area. */
-.tl-toplink{position:absolute;right:0;top:calc(21.3 * var(--u));padding:calc(15 * var(--u));font-size:calc(14 * var(--u));line-height:1;white-space:nowrap;color:var(--grey);transition:color .3s}
+/* Stays in the corner for the whole page, so the store is always one tap away. */
+.tl-toplink{position:fixed;z-index:30;right:var(--pad);top:calc(21.3 * var(--u));padding:calc(15 * var(--u));font-size:calc(14 * var(--u));line-height:1;white-space:nowrap;color:var(--grey);transition:color .3s}
 .tl-arrow{display:inline-block;width:.6em;height:.6em;margin-left:.4em;vertical-align:.05em;overflow:visible}
 @media (hover:hover){.tl-toplink:hover{color:var(--ink)}}
 .tl-hero__body{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(58 * var(--u))}
@@ -133,8 +134,8 @@ html:not(.tl-js) .tl-int__i{display:none}
 /* ───────── tablet and desktop ───────── */
 /* ---- Motion (after Jay's reference): lines fade in once with an 8px rise as they enter the screen ---- */
 @keyframes tl-in{from{opacity:0;transform:translate3d(0,8px,0)}}
-.tl-top > *,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:tl-in 1.5s cubic-bezier(.22,.8,.3,1) both}
-.tl-top > *{animation-delay:.15s}
+.tl-top > *,.tl-toplink,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:tl-in 1.5s cubic-bezier(.22,.8,.3,1) both}
+.tl-top > *,.tl-toplink{animation-delay:.15s}
 .tl-hero__h{animation-delay:.45s}
 .tl-hero__sub{animation-delay:.75s}
 .tl-hero .tl-cta{animation-delay:1s}
@@ -146,7 +147,7 @@ html:not(.tl-js) .tl-int__i{display:none}
 .tl-rv--fade.is-in{transition-duration:1.9s}
 .tl-rv.is-set{transition:none}
 @media (prefers-reduced-motion:reduce){
-  .tl-top > *,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:none}
+  .tl-top > *,.tl-toplink,.tl-hero__h,.tl-hero__sub,.tl-hero .tl-cta,.tl-hero__fine{animation:none}
   .tl-rv{opacity:1;transform:none;transition:none}
 }
 @media (min-width:601px){
