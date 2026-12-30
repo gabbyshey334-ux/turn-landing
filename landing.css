@@ -40,7 +40,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Suisseintl",Ari
 .tl-hero__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .tl-top{position:absolute;left:var(--pad);right:var(--pad);top:0;height:calc(70 * var(--u))}
 .tl-wordmark{position:absolute;left:0;top:calc(27.2 * var(--u));font-size:calc(26 * var(--u));line-height:calc(32 * var(--u));word-spacing:.0633em;white-space:nowrap;color:var(--ink)}
-.tl-eiodon{position:absolute;right:calc(15 * var(--u));top:calc(37.8 * var(--u));font-size:calc(11 * var(--u));line-height:1;letter-spacing:.2673em;margin-right:-.2673em;white-space:nowrap;color:var(--grey)}
+/* "enter" sits where EIODON was: small and quiet, and it opens the store. The padding is its tap area. */
+.tl-toplink{position:absolute;right:0;top:calc(21.3 * var(--u));padding:calc(15 * var(--u));font-size:calc(14 * var(--u));line-height:1;white-space:nowrap;color:var(--grey);transition:color .3s}
+.tl-arrow{display:inline-block;width:.6em;height:.6em;margin-left:.4em;vertical-align:.05em;overflow:visible}
+@media (hover:hover){.tl-toplink:hover{color:var(--ink)}}
 .tl-hero__body{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(58 * var(--u))}
 .tl-hero__h{font-size:calc(39 * var(--u));line-height:calc(42 * var(--u))}
 .tl-hero__sub{margin-top:calc(15.9 * var(--u));font-size:calc(17 * var(--u));line-height:calc(23 * var(--u));color:var(--grey)}
@@ -63,13 +66,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Suisseintl",Ari
 .tl-tech__a{font-size:calc(19 * var(--u));line-height:calc(26 * var(--u));color:var(--grey)}
 .tl-tech__b{margin-top:calc(66 * var(--u));font-size:calc(34 * var(--u));line-height:calc(39 * var(--u))}
 
-/* 5 · a different way to interact */
-.tl-diff{padding:calc(20 * var(--u)) var(--pad) calc(130 * var(--u))}
-.tl-diff__a{font-size:calc(16 * var(--u));line-height:calc(22 * var(--u));color:var(--grey)}
-.tl-diff__b{margin-top:calc(60.6 * var(--u));font-size:calc(24 * var(--u));line-height:calc(30 * var(--u))}
-.tl-diff__c{margin-top:calc(46 * var(--u));font-size:calc(24 * var(--u));line-height:calc(30 * var(--u))}
-
-/* 6 · the fading sequence. Default: the three views stack in reading order. */
+/* 5 · the fading sequence. Default: the three views stack in reading order. */
 .tl-seq{position:relative;--gv:var(--u)}
 .tl-view{padding:calc(120 * var(--u)) var(--pad)}
 .tl-v1__a{margin-left:calc(24 * var(--u));font-size:calc(31 * var(--u));line-height:calc(36 * var(--u))}
@@ -79,15 +76,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Suisseintl",Ari
 .tl-v3__b{margin-top:calc(58 * var(--gv));font-size:calc(26 * var(--u));line-height:calc(32 * var(--u))}
 .tl-v3__c{margin:calc(96 * var(--gv)) 0 0 calc(58 * var(--u));font-size:calc(21 * var(--u));line-height:calc(27 * var(--u));color:var(--clay)}
 /* Pinned: one sticky field, three views laid over each other. landing.js switches this on and ties
-   each view to the scroll position. The height is 100svh + 3.3 steps of 72svh (STEP in landing.js). */
-.tl-seq.is-pinned{--gv:var(--vhu);height:338vh;height:338svh}
+   each view to the scroll position. The height is 100svh + 3.43 steps of 144svh (STEP in landing.js). */
+.tl-seq.is-pinned{--gv:var(--vhu);height:594vh;height:594svh}
 .tl-seq.is-pinned .tl-seq__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tl-seq.is-pinned .tl-view{position:absolute;inset:0;padding:0;will-change:opacity}
 .tl-seq.is-pinned .tl-view__in{position:absolute;left:var(--pad);right:var(--pad);top:var(--c);transform:translateY(-50%)}
 .tl-seq.is-pinned [data-in]{opacity:0}
 .tl-view--1{--c:46.6%}.tl-view--2{--c:48.6%}.tl-view--3{--c:47.6%}
 
-/* 7 · nine intentions */
+/* 6 · nine intentions */
 .tl-nine{padding:calc(64.9 * var(--u)) var(--pad) calc(56 * var(--u))}
 .tl-nine__h{font-size:calc(30 * var(--u));line-height:calc(36 * var(--u))}
 .tl-ints{list-style:none;margin-top:calc(39.1 * var(--u));border-bottom:1px solid var(--rule)}
@@ -113,27 +110,23 @@ html:not(.tl-js) .tl-int__in{visibility:visible}
 html:not(.tl-js) .tl-int__in p{opacity:1}
 html:not(.tl-js) .tl-int__i{display:none}
 
-/* 8 · designed to let you leave */
-.tl-leave{padding:calc(134 * var(--u)) var(--pad) calc(243 * var(--u))}
+/* 7 · designed to let you leave */
+.tl-leave{padding:calc(134 * var(--u)) var(--pad) calc(214 * var(--u))}
 .tl-leave__h{font-size:calc(36 * var(--u));line-height:calc(38 * var(--u))}
-.tl-leave__text{margin-top:calc(170 * var(--u))}
-.tl-leave__p{font-size:calc(17 * var(--u));line-height:calc(23 * var(--u));color:var(--grey)}
-.tl-leave__pause{margin:calc(130 * var(--u)) 0 0 calc(211 * var(--u));font-size:calc(16 * var(--u));line-height:calc(22 * var(--u));color:var(--clay)}
+.tl-leave__text{margin-top:calc(150 * var(--u))}
+.tl-leave__p{margin-left:calc(58 * var(--u));font-size:calc(19 * var(--u));line-height:calc(27 * var(--u));color:var(--clay)}
 
-/* 9 · the ring: a full screen of its own, no copy. The turn site's own ring, still, at full luminance. */
+/* 8 · the ring: a full screen of its own, no copy. The turn site's own ring, still, at full luminance. */
 .tl-ringsec{position:relative;height:100vh;height:100svh;min-height:calc(420 * var(--u))}
 .tl-ring{position:absolute;left:50%;top:45.26%;width:var(--ring);height:var(--ring);margin:calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2);display:block;border-radius:50%}
 .tl-ring img{display:block;width:100%;height:100%;transition:opacity .2s}
 .tl-ring:active img{opacity:.8}
 
-/* 10 · enter t u r n */
+/* 9 · enter t u r n */
 .tl-enter{padding:calc(231.9 * var(--u)) var(--pad) calc(133 * var(--u));text-align:center}
 .tl-enter__h{font-size:calc(33 * var(--u));line-height:calc(40 * var(--u))}
-.tl-enter__sub{margin-top:calc(46.1 * var(--u));font-size:calc(18 * var(--u));line-height:calc(26 * var(--u));color:var(--clay)}
-.tl-enter__turns{margin-top:calc(70 * var(--u));font-size:calc(17 * var(--u));line-height:calc(23 * var(--u))}
-.tl-enter__cta{margin-top:calc(62 * var(--u))}
+.tl-enter__cta{margin-top:calc(92 * var(--u))}
 .tl-enter__fine{margin-top:calc(16.3 * var(--u))}
-.tl-enter__link{margin-top:calc(107.7 * var(--u));font-size:calc(15 * var(--s));line-height:calc(18 * var(--s))}
 
 @media (prefers-reduced-motion:reduce){.tl-int__btn,.tl-int__panel,.tl-int__in,.tl-int__in p,.tl-int__i::after{transition:none!important}}
 
@@ -173,7 +166,6 @@ html:not(.tl-js) .tl-int__i{display:none}
   .tl-ask__b{margin:calc(150 * var(--u)) 0 0 28vw}
 
   .tl-tech{padding-top:calc(20 * var(--u));padding-bottom:calc(170 * var(--u))}
-  .tl-diff{padding-bottom:calc(110 * var(--u))}
   .tl-view{padding-top:calc(90 * var(--u));padding-bottom:calc(90 * var(--u))}
 
   .tl-nine{padding-top:calc(80 * var(--u));padding-bottom:calc(90 * var(--u))}
@@ -181,14 +173,12 @@ html:not(.tl-js) .tl-int__i{display:none}
 
   .tl-leave{padding-top:calc(130 * var(--u));padding-bottom:calc(170 * var(--u))}
   .tl-leave__text{margin-top:calc(120 * var(--u))}
-  .tl-leave__pause{margin:calc(90 * var(--u)) 0 0 28vw}
+  .tl-leave__p{margin-left:28vw}
 
   .tl-ringsec{min-height:560px}
   .tl-enter{padding-top:calc(150 * var(--u));padding-bottom:calc(120 * var(--u))}
   .tl-enter .tl-cta{align-items:center}
-  .tl-enter__turns{margin-top:calc(56 * var(--u))}
-  .tl-enter__cta{margin-top:calc(56 * var(--u))}
-  .tl-enter__link{margin-top:calc(70 * var(--u))}
+  .tl-enter__cta{margin-top:calc(64 * var(--u))}
 }
 @media (min-width:992px){
   .tl-nine{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}
@@ -196,5 +186,5 @@ html:not(.tl-js) .tl-int__i{display:none}
   .tl-ints{margin-top:calc(6 * var(--u))}
 
   .tl-leave{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start;padding-top:calc(150 * var(--u))}
-  .tl-leave__pause{margin-left:14vw}
+  .tl-leave__p{margin-left:0}
 }

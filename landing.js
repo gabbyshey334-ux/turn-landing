@@ -15,23 +15,35 @@
     window.fbq('track', 'PageView');
   }
 
-  /* Four taps, each its own event. "placement" says which button on the page. */
-  var EVENTS = { appstore: 'AppStoreTap', googleplay: 'GooglePlayTap', ring: 'RingTap', orientation: 'WebOrientationLinkTap' };
+  /* Which phone the reader is on. It picks the store shown and is sent with every tap. */
+  var ua = navigator.userAgent || '';
+  var device = /Android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'other';
+
+  /* Each tap is its own event. "placement" says which button on the page, "device" which kind of phone. */
+  var EVENTS = { appstore: 'AppStoreTap', googleplay: 'GooglePlayTap', ring: 'RingTap' };
   function track(key, placement) {
     var name = EVENTS[key]; if (!name) return;
-    var params = placement ? { placement: placement } : {};
+    var params = { device: device }; if (placement) params.placement = placement;
     if (typeof window.fbq === 'function') window.fbq('trackCustom', name, params);
     if (cfg.debug && window.console) console.log('[turn] ' + name, params);
-    (window.TURN_EVENTS = window.TURN_EVENTS || []).push({ event: name, placement: placement || '', t: Date.now() });
+    (window.TURN_EVENTS = window.TURN_EVENTS || []).push({ event: name, placement: placement || '', device: device, t: Date.now() });
   }
   doc.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
     if (el) track(el.getAttribute('data-track'), el.getAttribute('data-place'));
   }, true);
 
-  /* Google Play buttons appear once the store link exists. */
+  /* The store follows the phone. Until a Google Play link exists everyone gets the App Store.
+     With one: an iPhone sees the App Store only, an Android phone Google Play only (the small
+     "enter" link at the top goes there too), and anything else sees both buttons. */
   if (cfg.googlePlayUrl) {
-    Array.prototype.forEach.call(doc.querySelectorAll('[data-track="googleplay"]'), function (a) { a.href = cfg.googlePlayUrl; a.hidden = false; });
+    var each = function (sel, fn) { Array.prototype.forEach.call(doc.querySelectorAll(sel), fn); };
+    each('.tl-btn[data-track="googleplay"]', function (a) { a.href = cfg.googlePlayUrl; a.hidden = device === 'ios'; });
+    if (device === 'android') {
+      each('.tl-btn[data-track="appstore"]', function (a) { a.hidden = true; });
+      each('[data-store]', function (a) { a.href = cfg.googlePlayUrl; a.setAttribute('data-track', 'googleplay'); });
+    }
   }
 
   /* Nine intentions: tap a title to show its line; one open at a time. */
@@ -74,7 +86,7 @@
   var drawSeq = function () {}, drawHero = function () {}, drawLeave = function () {};
   if (seq && raf) {
     var pin = seq.querySelector('.tl-seq__pin');
-    var STEP = 0.72;      /* one step of the sequence = 72svh of scrolling */
+    var STEP = 1.44;      /* one step of the sequence = 144svh of scrolling */
     var FADE_IN = 0.16;   /* a view arrives (dim) over this much of a step */
     var FADE_OUT = 0.2;   /* and leaves over this much */
     var DIM = 0.5;        /* brightness of a word before it is read */
@@ -108,7 +120,7 @@
       return out;
     };
 
-    /* A part is a view, or a line inside a view that arrives later than its view (the clay line). */
+    /* A part is a view, or a line inside a view that arrives later than its view. */
     var parts = slice(seq.querySelectorAll('.tl-view,[data-in]')).filter(function (el, i, all) { return all.indexOf(el) === i; }).map(function (el) {
       var isView = el.classList.contains('tl-view');
       var p = { el: el, isView: isView, a: num(el, 'data-in', null), b: num(el, 'data-out', null), o: -1 };
@@ -208,8 +220,8 @@
          out as it leaves through the top. The way out is tied to the scroll position, so the line
          returns when the reader scrolls back. Photos and the ring only fade in. --------------------- */
   if ('IntersectionObserver' in window && raf && !still()) {
-    var LINES = '.tl-shaped__a,.tl-shaped__b,.tl-ask__a,.tl-ask__b,.tl-tech__b,.tl-leave__h,.tl-leave__p,.tl-enter__sub';
-    var BLOCKS = '.tl-tech__a,.tl-diff__a,.tl-diff__b,.tl-diff__c,.tl-nine__h,.tl-int,.tl-leave__pause,.tl-enter__h,.tl-enter__turns,.tl-enter__cta,.tl-enter__fine,.tl-enter__link';
+    var LINES = '.tl-shaped__a,.tl-shaped__b,.tl-ask__a,.tl-ask__b,.tl-tech__b,.tl-leave__h,.tl-leave__p';
+    var BLOCKS = '.tl-tech__a,.tl-nine__h,.tl-int,.tl-enter__h,.tl-enter__cta,.tl-enter__fine';
     var FADES = '.tl-shaped .tl-photo,.tl-ring';
     var vh = function () { return window.innerHeight || doc.documentElement.clientHeight; };
     var edge = vh() * 0.93;
